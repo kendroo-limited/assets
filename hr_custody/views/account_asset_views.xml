@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_account_asset_asset_search_custody_safe" model="ir.ui.view">
+        <field name="name">account.asset.asset.custom.search.custody.safe</field>
+        <field name="model">account.asset.asset.custom</field>
+        <field name="arch" type="xml">
+            <search string="Assets">
+                <field name="name"/>
+                <field name="date"/>
+                <field name="category_id"/>
+                <field name="partner_id"/>
+                <filter string="Draft" name="draft" domain="[('state', '=', 'draft')]"/>
+                <filter string="Running" name="running" domain="[('state', '=', 'open')]"/>
+                <group expand="1" string="Group By">
+                    <filter string="Category" name="group_category" context="{'group_by': 'category_id'}"/>
+                    <filter string="Vendor" name="group_partner" context="{'group_by': 'partner_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="odoo_account_asset.action_account_asset_asset_form" model="ir.actions.act_window">
+        <field name="search_view_id" ref="hr_custody.view_account_asset_asset_search_custody_safe"/>
+    </record>
+
+    <record id="odoo_account_asset.action_account_asset_asset_list_normal_purchase" model="ir.actions.act_window">
+        <field name="search_view_id" ref="odoo_account_asset.view_account_asset_category_search"/>
+    </record>
+
+    <record id="view_account_asset_asset_form_custody_buttons" model="ir.ui.view">
+        <field name="name">account.asset.asset.custom.form.custody.buttons</field>
+        <field name="model">account.asset.asset.custom</field>
+        <field name="inherit_id" ref="odoo_account_asset.view_account_asset_asset_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_custody_properties"
+                        type="object"
+                        class="oe_stat_button"
+                        icon="fa-cube"
+                        invisible="custody_property_count == 0">
+                    <field name="custody_property_count" string="Properties" widget="statinfo"/>
+                </button>
+                <button name="action_view_custodies"
+                        type="object"
+                        class="oe_stat_button"
+                        icon="fa-id-badge"
+                        invisible="custody_count == 0">
+                    <field name="custody_count" string="Custodies" widget="statinfo"/>
+                </button>
+                <button name="action_view_employee_stock_moves"
+                        type="object"
+                        class="oe_stat_button"
+                        icon="fa-exchange"
+                        invisible="stock_picking_count == 0">
+                    <field name="stock_picking_count" string="Employee Moves" widget="statinfo"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_account_asset_asset_form_custody_details" model="ir.ui.view">
+        <field name="name">account.asset.asset.custom.form.custody.details</field>
+        <field name="model">account.asset.asset.custom</field>
+        <field name="inherit_id" ref="odoo_account_asset_extend_ce.product_add_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='custom_source_department_id']" position="after">
+                <field name="custody_property_id" options="{'no_create': True}"/>
+                <field name="current_custody_id" options="{'no_create': True}"/>
+                <field name="current_employee_id" options="{'no_create': True}"/>
+                <field name="current_department_id" options="{'no_create': True}"/>
+                <field name="current_work_location_id" options="{'no_create': True}"/>
+                <field name="current_return_date"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

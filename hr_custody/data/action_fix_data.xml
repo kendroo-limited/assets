@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <function model="hr.custody" name="_apply_safe_search_views"/>
+</odoo>
